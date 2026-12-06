@@ -13,6 +13,7 @@ from . import ciphers
 from .keyfile import (
     generate_keyfile, save_keyfile, load_keyfile, protect_keyfile, change_keyfile_password,
     read_keyfile_info, parse_hex_key, fingerprint, new_key, KeyfileError, KeyfilePasswordRequired,
+    KeyfileWrongPassword,
 )
 
 __version__ = "2.3.0"
@@ -25,5 +26,5 @@ __all__ = [
     "is_folder_archive", "inspect", "file_id", "ciphers", "FileFormatError",
     "generate_keyfile", "save_keyfile", "load_keyfile", "protect_keyfile",
     "change_keyfile_password", "read_keyfile_info", "parse_hex_key",
-    "fingerprint", "new_key", "KeyfileError", "KeyfilePasswordRequired",
+    "fingerprint", "new_key", "KeyfileError", "KeyfilePasswordRequired", "KeyfileWrongPassword",
 ]

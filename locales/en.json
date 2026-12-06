@@ -146,5 +146,9 @@
   "db_lock_info": "locked by {owner} since {since}",
   "db_no_lock": "{name} has no lock.",
   "db_release_confirm": "Release the lock on {name}?\n\n{info}\n\nOnly do this if the lock is stuck. A client that is still writing will get 'Lock released' and can merge its changes.",
-  "db_lock_released": "Lock on {name} released"
+  "db_lock_released": "Lock on {name} released",
+  "db_wrong_password": "Wrong password for {name}.",
+  "keyfile_wrong_password": "Wrong keyfile password (or the keyfile was tampered with).",
+  "db_in_use_short": "{name} is in use by {owner} since {since}.",
+  "lock_released_short": "The lock on {name} was released by someone else; nothing was written."
 }

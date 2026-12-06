@@ -282,7 +282,7 @@ def _add_key_opts(p):
                    help="prompt for a password (avoid passing it inline)")
 
 
-def main(argv=None):
+def _build_parser():
     p = argparse.ArgumentParser(prog="obelisk", description="OBELISK file encryption (research-grade)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
@@ -340,7 +340,15 @@ def main(argv=None):
     pr.add_argument("--out", help="where --restore writes the keyfile")
     pr.add_argument("--remember", action="store_true",
                     help="with --new/--open/--login: remember the login on this device")
+    return p, sub
 
+
+def command_names():
+    return list(_build_parser()[1].choices)
+
+
+def main(argv=None):
+    p, _ = _build_parser()
     args = p.parse_args(argv)
 
     if args.cmd == "genkey":

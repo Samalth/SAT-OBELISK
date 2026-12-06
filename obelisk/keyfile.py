@@ -22,6 +22,10 @@ class KeyfilePasswordRequired(KeyfileError):
     pass
 
 
+class KeyfileWrongPassword(KeyfileError):
+    pass
+
+
 def new_key():
     return os.urandom(aead.KEY_BYTES)
 
@@ -134,7 +138,7 @@ def load_keyfile(path, password=None):
         except pwseal.SealError as e:
             raise KeyfileError(f"keyfile: {e}")
         except aead.TagMismatch:
-            raise KeyfileError("wrong password, or the keyfile was tampered with")
+            raise KeyfileWrongPassword("wrong password, or the keyfile was tampered with")
     else:
         raise KeyfileError(f"unsupported keyfile version '{version}'")
     if len(key) != aead.KEY_BYTES:

@@ -10,7 +10,7 @@ from . import settings
 
 DATABASE_COLUMN_WIDTHS = {"name": 120, "status": 90, "active": 50, "remembered": 80,
                           "location": 160}
-KEY_COLUMN_WIDTHS = {"label": 110, "fingerprint": 130, "created": 140, "files": 45, "path": 200}
+KEY_COLUMN_WIDTHS = {"label": 110, "fingerprint": 130, "created": 140, "files": 60, "path": 200}
 FILE_COLUMN_WIDTHS = {"file": 140, "key": 110, "encrypted": 140, "location": 200}
 
 

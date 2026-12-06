@@ -17,6 +17,7 @@ from .gui_database import DatabaseTab, load_contents
 from .keyfile import (
     generate_keyfile, load_keyfile, protect_keyfile, change_keyfile_password, read_keyfile_info,
     parse_hex_key, new_key, fingerprint, KeyfileError, KeyfilePasswordRequired,
+    KeyfileWrongPassword,
 )
 from .i18n import Translator, detect_language
 from .resources import resource_path
@@ -90,7 +91,22 @@ class ObeliskApp(tk.Tk):
                 pass
 
     def t(self, key, **kw):
+        for name, value in kw.items():
+            if isinstance(value, Exception):
+                kw[name] = self.describe_error(value)
         return self.tr.t(key, **kw)
+
+    def describe_error(self, error):
+        if isinstance(error, registry.WrongPassword):
+            return self.tr.t("db_wrong_password", name=os.path.basename(error.path))
+        if isinstance(error, registry.DatabaseBusy):
+            return self.tr.t("db_in_use_short", name=os.path.basename(error.path),
+                             owner=error.status["owner"], since=error.status["since_text"])
+        if isinstance(error, registry.LockReleased):
+            return self.tr.t("lock_released_short", name=os.path.basename(error.path))
+        if isinstance(error, KeyfileWrongPassword):
+            return self.tr.t("keyfile_wrong_password")
+        return str(error)
 
     def _build(self):
         self.root_frame = ttk.Frame(self, padding=PAD)
@@ -289,7 +305,7 @@ class ObeliskApp(tk.Tk):
             self._log(self.t("registry_warning", err=error))
             self.unlocked.pop(error.path, None)
             self.db_state[error.path] = "locked"
-            self.login_database(error.path, str(error),
+            self.login_database(error.path, self.describe_error(error),
                                 then=lambda: self.write_databases(work, done))
             return
         done(outcome)
@@ -386,7 +402,7 @@ class ObeliskApp(tk.Tk):
 
     def _login_checked(self, path, password, remember, error, then):
         if isinstance(error, registry.RegistryError):
-            self.login_database(path, str(error), then)
+            self.login_database(path, self.describe_error(error), then)
             return
         if error is not None:
             self._status(self.t("registry_error", err=error), "error")

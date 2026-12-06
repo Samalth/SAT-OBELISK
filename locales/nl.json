@@ -146,5 +146,9 @@
   "db_lock_info": "gelockt door {owner} sinds {since}",
   "db_no_lock": "{name} heeft geen lock.",
   "db_release_confirm": "De lock op {name} vrijgeven?\n\n{info}\n\nDoe dit alleen als de lock is blijven hangen. Een client die nog aan het schrijven is krijgt 'Lock vrijgegeven' en kan zijn wijzigingen samenvoegen.",
-  "db_lock_released": "Lock op {name} vrijgegeven"
+  "db_lock_released": "Lock op {name} vrijgegeven",
+  "db_wrong_password": "Onjuist wachtwoord voor {name}.",
+  "keyfile_wrong_password": "Onjuist wachtwoord voor het sleutelbestand (of het sleutelbestand is gemanipuleerd).",
+  "db_in_use_short": "{name} is in gebruik door {owner} sinds {since}.",
+  "lock_released_short": "De lock op {name} is door iemand anders vrijgegeven; er is niets weggeschreven."
 }
